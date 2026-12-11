@@ -3,6 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsRight,
   GraduationCap,
   Globe2,
   ShieldCheck,
@@ -10,7 +14,10 @@ import {
   FileCheck2,
   BookOpenCheck,
   CheckCircle2,
+  Clock,
+  HeartHandshake,
   MapPin,
+  Sparkles,
   Volume2,
   VolumeX
 } from 'lucide-react'
@@ -59,11 +66,39 @@ const topServices = [
   }
 ]
 
+const heroPillars = [
+  {
+    icon: ShieldCheck,
+    title: 'Transparent',
+    desc: 'Honest, unbiased university guidance.'
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Personalised',
+    desc: 'Shortlists tailored to your profile.'
+  },
+  {
+    icon: Clock,
+    title: 'Flexible',
+    desc: 'Devarayamjal office or virtual.'
+  }
+]
+
+const arcAngles = [
+  { rotate: '-20deg', translateY: '48px' },
+  { rotate: '-10deg', translateY: '12px' },
+  { rotate: '0deg', translateY: '0px' },
+  { rotate: '10deg', translateY: '12px' },
+  { rotate: '20deg', translateY: '48px' }
+]
+
 export default function Home() {
   const shouldReduceMotion = useReducedMotion()
   const [selectedCountry, setSelectedCountry] = useState(null)
   const [modalOpen, setModalOpen] = useState(false)
   const [isHeroMuted, setIsHeroMuted] = useState(false)
+  const [arcOffset, setArcOffset] = useState(0)
+  const [arcPaused, setArcPaused] = useState(false)
   const heroVideoRef = useRef(null)
 
   useEffect(() => {
@@ -81,6 +116,15 @@ export default function Home() {
     }
   }, [])
 
+  // Auto-rotate destination cards smoothly along the semicircle
+  useEffect(() => {
+    if (shouldReduceMotion || arcPaused) return
+    const timer = setInterval(() => {
+      setArcOffset((prev) => (prev + 1) % destinations.length)
+    }, 2800)
+    return () => clearInterval(timer)
+  }, [shouldReduceMotion, arcPaused])
+
   const toggleHeroAudio = () => {
     if (heroVideoRef.current) {
       const nextMuted = !heroVideoRef.current.muted
@@ -92,13 +136,36 @@ export default function Home() {
     }
   }
 
-  // ONLY first 6 countries for Home
   const topSixCountries = destinations.slice(0, 6)
+  const arcCountries = Array.from({ length: 5 }, (_, idx) => {
+    return destinations[(arcOffset + idx) % destinations.length]
+  })
+
+  const shiftArc = (delta) => {
+    setArcOffset((prev) => (prev + delta + destinations.length) % destinations.length)
+  }
 
   const handleOpenCountry = (country) => {
     setSelectedCountry(country)
     setModalOpen(true)
   }
+
+  // Generate a full 360-degree ring of 120 radial tick marks so it rotates smoothly inside the clipped semicircle
+  const tickMarks = Array.from({ length: 120 }, (_, i) => {
+    const angleDeg = (i * 360) / 120
+    const rad = (angleDeg * Math.PI) / 180
+    const cx = 500
+    const cy = 500
+    const rInner = i % 5 === 0 ? 430 : 438
+    const rOuter = 456
+    return {
+      x1: cx + rInner * Math.cos(rad),
+      y1: cy + rInner * Math.sin(rad),
+      x2: cx + rOuter * Math.cos(rad),
+      y2: cy + rOuter * Math.sin(rad),
+      major: i % 5 === 0
+    }
+  })
 
   return (
     <>
@@ -107,113 +174,105 @@ export default function Home() {
         description="Best Guidance for Bright Future. Trusted study abroad consultancy guiding admissions, test prep, and student visas for USA, UK, Canada, Australia, Europe, Dubai, and Singapore."
       />
 
-      {/* 1. HERO SECTION — Deep Indigo & Red-Orange Theme */}
-      <section className="hero-indigo relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20">
+      {/* 1. HERO SECTION — Warm Espresso-to-Golden-Amber Editorial Canvas */}
+      <section className="hero-haven editorial-grid-bg relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20">
         <div
-          className="pointer-events-none absolute -top-20 right-[8%] h-[460px] w-[460px] rounded-full bg-[#CF3828]/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-[10%] h-[520px] w-[520px] rounded-full bg-[#C82828]/25 blur-3xl"
           aria-hidden="true"
         />
-        <div
-          className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-[#3B2A9E]/30 blur-3xl"
-          aria-hidden="true"
-        />
+        {/* Decorative architectural corner lines */}
+        <div className="pointer-events-none absolute top-6 left-6 h-10 w-10 border-t border-l border-[#FCA5A5]/30 hidden lg:block" aria-hidden="true" />
+        <div className="pointer-events-none absolute bottom-6 right-6 h-10 w-10 border-b border-r border-[#FCA5A5]/30 hidden lg:block" aria-hidden="true" />
 
-        <div className="container-shell relative z-10 grid items-center gap-12 lg:grid-cols-12">
-          {/* Hero Left Content */}
+        <div className="container-shell relative z-10 grid items-center gap-10 lg:grid-cols-12">
+          {/* Left Editorial Composition */}
           <div className="lg:col-span-7">
             <motion.div
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 14 }}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#FF9A8B]/45 bg-white/10 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF9A8B]"
+              className="eyebrow-pill-dark"
             >
-              <Globe2 size={14} />
-              <span>Your Future Has No Borders</span>
+              <Sparkles size={12} className="text-[#FCA5A5]" />
+              <span>Personalised Overseas Education & Visa Advisory</span>
             </motion.div>
 
             <motion.h1
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
-              className="mt-6 font-display text-4xl font-bold tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl leading-[1.1]"
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="mt-6 font-display text-4xl sm:text-5xl lg:text-[62px] font-semibold tracking-[-0.035em] text-[#FFFFFF] leading-[1.08]"
             >
-              Your Global Education Journey Starts Here.
-              <span className="block mt-2.5 text-[#FF9A8B] font-semibold">
-                Best Guidance for Bright Future.
-              </span>
+              Make space for
+              <span className="block text-[#FCA5A5]">your global future</span>
             </motion.h1>
 
             <motion.p
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg"
+              transition={{ duration: 0.6, delay: 0.16 }}
+              className="mt-5 max-w-lg text-sm sm:text-base leading-relaxed text-[#DBEAFE]/85"
             >
-              Expert, transparent guidance for course shortlisting, university applications, test preparation, and student visas across top global destinations including the <strong className="text-white">USA, UK, Canada, Australia, Europe, Dubai, and Singapore</strong>.
+              Personalised study abroad counselling, university shortlisting, test prep, and student visa guidance across the <strong className="text-white font-semibold">USA, UK, Canada, Australia, Ireland, and Europe</strong>.
             </motion.p>
 
-            {/* Primary & Secondary Action Buttons */}
+            {/* Signature Double-Circle Pill CTAs */}
             <motion.div
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center gap-5"
+              transition={{ duration: 0.6, delay: 0.24 }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
             >
-              <a
-                href="#book-counselling"
-                className="btn-accent py-3.5 px-7 text-sm sm:text-base font-bold"
-              >
-                <span>Book Free Counselling</span>
-                <ArrowUpRight size={17} />
+              <a href="#book-counselling" className="btn-cream-pill">
+                <span>Book Your First Session</span>
+                <span className="pill-icon">
+                  <Calendar size={14} />
+                </span>
               </a>
 
-              <Link
-                to="/destinations"
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm sm:text-base font-semibold text-white transition hover:bg-white/20 hover:border-[#FF9A8B]"
-              >
-                <Globe2 size={18} className="text-[#FF9A8B]" />
+              <Link to="/destinations" className="btn-glass-pill">
                 <span>Explore Destinations</span>
+                <span className="pill-icon">
+                  <ChevronsRight size={15} />
+                </span>
               </Link>
             </motion.div>
 
-            {/* Accent divider note + Key trust bullets */}
+            {/* 3 Frosted-Glass Feature Cards (Signature Hero Footer Trio) */}
             <motion.div
-              initial={shouldReduceMotion ? {} : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.42 }}
-              className="mt-10 pt-6 border-t border-white/15"
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.34 }}
+              className="mt-10 grid gap-3 sm:grid-cols-3 max-w-xl"
             >
-              <div className="flex items-center gap-3 text-xs font-semibold tracking-wider text-white/75 uppercase mb-4">
-                <span className="h-[2px] w-8 bg-[#CF3828]" />
-                <span>Guiding students towards global opportunities</span>
-              </div>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-semibold text-white/85">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={15} className="text-[#FF9A8B]" />
-                  100% Free Consultation
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={15} className="text-[#FF9A8B]" />
-                  Direct University Applications
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 size={15} className="text-[#FF9A8B]" />
-                  Dedicated Visa Guidance
-                </span>
-              </div>
+              {heroPillars.map((item) => {
+                const Icon = item.icon
+                return (
+                  <div
+                    key={item.title}
+                    className="glass-card-warm px-4 py-3.5 flex items-start gap-2.5"
+                  >
+                    <Icon size={15} className="text-[#FCA5A5] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-white leading-tight">{item.title}</p>
+                      <p className="mt-1 text-[11px] leading-snug text-[#DBEAFE]/75">{item.desc}</p>
+                    </div>
+                  </div>
+                )
+              })}
             </motion.div>
           </div>
 
-          {/* Hero Right Visual Banner (Video + Mute/Unmute Toggle) */}
+          {/* Right Composition: Hero Video + Floating Interactive Frosted Destination Chip Card */}
           <div className="lg:col-span-5">
             <motion.div
               initial={shouldReduceMotion ? {} : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.18 }}
               className="relative mx-auto max-w-sm lg:max-w-md"
             >
-              <div className="relative overflow-hidden rounded-3xl bg-[#130D36] shadow-2xl border-2 border-white/20 group">
-                <div className="relative aspect-[9/16] w-full max-h-[520px] sm:max-h-[560px] mx-auto overflow-hidden bg-[#130D36]">
+              <div className="relative overflow-hidden rounded-none bg-[#0B1536] shadow-2xl border border-white/25 border-t-2 border-t-[#FCA5A5]">
+                <div className="relative aspect-[9/16] w-full max-h-[500px] sm:max-h-[540px] mx-auto overflow-hidden bg-[#0B1536]">
                   <video
                     ref={heroVideoRef}
                     src="/videos/vicoverseas_com_call_91085_60255.mp4"
@@ -226,7 +285,7 @@ export default function Home() {
                   >
                     Your browser does not support the video tag.
                   </video>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#130D36]/90 via-transparent to-black/20" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1536]/95 via-transparent to-black/20" />
                 </div>
 
                 {/* Floating Mute / Unmute Button */}
@@ -234,242 +293,310 @@ export default function Home() {
                   type="button"
                   onClick={toggleHeroAudio}
                   aria-label={isHeroMuted ? 'Unmute video audio' : 'Mute video audio'}
-                  className="absolute top-4 right-4 z-20 flex items-center gap-1.5 rounded-full bg-[#130D36]/85 hover:bg-[#130D36] text-white backdrop-blur-md px-3.5 py-1.5 text-xs font-bold border border-white/20 shadow-lg transition-transform active:scale-95 cursor-pointer"
+                  className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 rounded-none bg-[#0B1536]/85 hover:bg-[#0B1536] text-white backdrop-blur-md px-3.5 py-1.5 text-xs font-bold border border-white/25 shadow-lg transition-transform active:scale-95 cursor-pointer"
                 >
                   {isHeroMuted ? (
                     <>
-                      <VolumeX size={15} className="text-[#FF9A8B]" />
+                      <VolumeX size={14} className="text-[#FCA5A5]" />
                       <span>Unmute</span>
                     </>
                   ) : (
                     <>
-                      <Volume2 size={15} className="text-emerald-400 animate-pulse" />
+                      <Volume2 size={14} className="text-emerald-400 animate-pulse" />
                       <span>Mute</span>
                     </>
                   )}
                 </button>
 
-                <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-[#FF9A8B] mb-1.5 border border-white/15">
-                    <span>USA • UK • Canada • Australia • Europe</span>
+                {/* Signature Frosted Quick-Select Glass Card Overlaid on Bottom */}
+                <div className="absolute bottom-3.5 left-3.5 right-3.5 z-10 glass-card-warm p-3.5">
+                  <p className="text-[11px] font-semibold text-[#FFFFFF] mb-2">
+                    Where would you like to study?
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {topSixCountries.map((country) => (
+                      <button
+                        key={country.slug}
+                        type="button"
+                        onClick={() => handleOpenCountry(country)}
+                        className="rounded-none border border-white/25 bg-white/10 hover:bg-[#FFFFFF] hover:text-[#0D1B44] px-2.5 py-1 text-[10px] font-semibold text-[#FFFFFF] transition cursor-pointer"
+                      >
+                        + {country.code}
+                      </button>
+                    ))}
                   </div>
-                  <h3 className="text-base sm:text-lg font-extrabold leading-snug">Empowering Dreams Worldwide</h3>
-                  <p className="text-[11px] text-white/85">From profile evaluation to campus arrival • Call +91 91085 60255</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SERVICES OVERVIEW — Architectural Border Grid */}
-      <section className="section-pad bg-white">
-        <div className="container-shell">
-          <div className="text-center max-w-2xl mx-auto">
-            <p className="eyebrow">HOW WE HELP</p>
-            <h2 className="section-title">Comprehensive Study Abroad Services</h2>
-            <p className="mt-4 text-[#575273] text-sm sm:text-base leading-relaxed">
-              End-to-end guidance designed to simplify each phase of your international application process.
-            </p>
-          </div>
-
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E5E1F2]">
-            {topServices.map((svc, i) => {
-              const Icon = svc.icon
-              return (
-                <motion.article
-                  key={svc.title}
-                  initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: i * 0.06 }}
-                  className="group relative flex flex-col justify-between border-r border-b border-[#E5E1F2] bg-white p-7 transition-all duration-200 hover:bg-[#F7F5FE] hover:-translate-y-0.5"
-                >
-                  <div>
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F1EFFD] text-[#3B2A9E] group-hover:bg-[#CF3828]/15 group-hover:text-[#B52D1E] transition-colors duration-200">
-                      <Icon size={23} strokeWidth={1.8} />
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold text-[#14102E]">{svc.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#575273]">{svc.desc}</p>
-                  </div>
-
-                  <Link
-                    to={svc.anchor}
-                    className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#3B2A9E] group-hover:text-[#B52D1E] transition-colors"
-                  >
-                    <span>Learn more</span>
-                    <ArrowUpRight size={15} className="text-[#B52D1E]" />
-                  </Link>
-                </motion.article>
-              )
-            })}
-
-            {/* View All Services Cell */}
-            <motion.div
-              initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: 0.32 }}
-              className="flex flex-col justify-between border-r border-b border-[#E5E1F2] bg-[#1E1550] p-7 text-white"
-            >
-              <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF9A8B]">
-                  FULL SUPPORT
-                </span>
-                <h3 className="mt-3 text-xl font-bold text-white">Explore All Guidance Areas</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-white/75">
-                  Including course selection, university shortlisting, forex card assistance, and post-landing student housing.
-                </p>
-              </div>
-
-              <Link
-                to="/services"
-                className="btn-accent mt-6 inline-flex items-center justify-center gap-2 py-3 px-5 text-sm font-bold"
-              >
-                <span>View All Services</span>
-                <ArrowUpRight size={16} />
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. TOP DESTINATIONS — Lavender-Grey Surface & Full-Bleed Image Cards */}
-      <section className="section-pad bg-[#F4F2FA]">
-        <div className="container-shell">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow">WHERE WILL YOU GO?</p>
-              <h2 className="section-title">Top Countries for Indian Students</h2>
-              <p className="mt-3 max-w-xl text-[#575273] text-sm sm:text-base leading-relaxed">
-                Explore premier global education hubs. Click on any country for admissions, top courses, and post-study work rights.
-              </p>
-            </div>
-            <Link
-              to="/destinations"
-              className="btn-outline hidden md:inline-flex items-center gap-2 text-sm font-bold"
-            >
-              <span>Explore More Destinations</span>
-              <ArrowUpRight size={16} />
-            </Link>
-          </div>
-
-          {/* 6 Country Cards Grid */}
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {topSixCountries.map((c, i) => (
-              <motion.button
-                key={c.slug}
-                type="button"
-                onClick={() => handleOpenCountry(c)}
-                initial={shouldReduceMotion ? {} : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: i * 0.06 }}
-                className="group relative h-[330px] w-full overflow-hidden rounded-xl bg-[#1E1550] text-left text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
-              >
-                <img
-                  src={c.image}
-                  alt={c.name}
-                  width="400"
-                  height="330"
-                  loading={i < 3 ? 'eager' : 'lazy'}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background: 'linear-gradient(0deg, rgba(19, 13, 54, 0.92) 0%, rgba(19, 13, 54, 0.25) 55%, rgba(19, 13, 54, 0.08) 100%)'
-                  }}
-                />
-
-                {/* Top Badge */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="text-xl drop-shadow">{c.flag}</span>
-                  <span className="rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-3 py-1 text-[11px] font-bold text-white">
-                    {c.tuitionRange.split('/')[0]?.trim()}
-                  </span>
-                </div>
-
-                {/* Bottom Details */}
-                <div className="absolute left-6 right-16 bottom-6">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#FF9A8B]">
-                    STUDY DESTINATION • {c.region.toUpperCase()}
-                  </span>
-                  <h3 className="mt-1.5 font-display text-2xl font-bold text-white">{c.name}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/80 line-clamp-2">
-                    {c.summary}
+                  <p className="mt-2.5 rounded-none border border-white/15 bg-black/25 px-2.5 py-1.5 text-[10px] text-[#DBEAFE]/90">
+                    “Every global journey starts with one clear conversation.”
                   </p>
                 </div>
-
-                {/* Circular Arrow */}
-                <span className="absolute right-5 bottom-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/45 text-white transition-all duration-200 group-hover:bg-[#CF3828] group-hover:border-[#CF3828]">
-                  <ArrowUpRight size={18} />
-                </span>
-              </motion.button>
-            ))}
-          </div>
-
-          {/* Button leading to Destinations page */}
-          <div className="mt-12 text-center">
-            <Link
-              to="/destinations"
-              className="btn-primary inline-flex items-center gap-2 py-3.5 px-8 text-sm sm:text-base font-bold"
-            >
-              <span>Explore More Destinations (10+ Countries)</span>
-              <ArrowRight size={17} />
-            </Link>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 4. HOW IT WORKS — Architectural Roadmap Grid */}
-      <section className="section-pad bg-[#F8F6FC] border-y border-[#E5E1F2]">
+      {/* 2. MOVING SEMICIRCLE SHOWCASE — Top Countries for Indian Students */}
+      <section
+        className="relative overflow-hidden bg-[#FFFFFF] pt-14 pb-16 sm:pt-20 sm:pb-20"
+        onMouseEnter={() => setArcPaused(true)}
+        onMouseLeave={() => setArcPaused(false)}
+      >
         <div className="container-shell">
-          <div className="text-center max-w-2xl mx-auto">
-            <p className="eyebrow">YOUR ROADMAP</p>
-            <h2 className="section-title">How It Works</h2>
-            <p className="mt-4 text-[#575273] text-sm sm:text-base leading-relaxed">
-              A structured 5-step roadmap engineered to turn your global education ambition into confirmed university admission.
+          <div className="relative mx-auto max-w-4xl">
+            {/* 5 Moving Destination Cards Gliding Along the Semicircle */}
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 items-end justify-items-center pb-6 sm:pb-2 relative z-10">
+              {arcCountries.map((country, idx) => {
+                const tilt = arcAngles[idx]
+                const isCenter = idx === 2
+                return (
+                  <motion.button
+                    key={country.slug}
+                    layout={!shouldReduceMotion}
+                    type="button"
+                    onClick={() => handleOpenCountry(country)}
+                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
+                    animate={{
+                      opacity: 1,
+                      scale: isCenter ? 1.04 : 1,
+                      rotate: parseFloat(tilt.rotate),
+                      y: parseFloat(tilt.translateY)
+                    }}
+                    transition={{ type: 'spring', stiffness: 170, damping: 22 }}
+                    className={`group relative w-full max-w-[158px] aspect-[4/4.3] overflow-hidden rounded-none border-2 bg-[#0D1B44] shadow-soft transition-shadow duration-300 hover:z-20 hover:shadow-xl cursor-pointer ${
+                      isCenter ? 'border-[#C82828] shadow-lg' : 'border-white'
+                    } ${
+                      idx === 4 ? 'col-span-2 sm:col-span-1 max-w-[180px] sm:max-w-[158px]' : ''
+                    }`}
+                  >
+                    <img
+                      src={country.image}
+                      alt={country.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1536]/85 via-[#0B1536]/15 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3 text-left text-white">
+                      <span className="font-display text-sm font-bold block leading-tight tracking-tight">
+                        {country.name}
+                      </span>
+                    </div>
+                  </motion.button>
+                )
+              })}
+            </div>
+
+            {/* Continuously Rotating Radial SVG Tick-Mark Semicircle + Centered Heading */}
+            <div className="relative mx-auto max-w-3xl pt-12 sm:pt-20 pb-4 text-center overflow-hidden">
+              <div
+                className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[112%] max-w-[960px] h-[360px] sm:h-[420px] overflow-hidden"
+                aria-hidden="true"
+              >
+                <motion.svg
+                  viewBox="0 0 1000 1000"
+                  className="w-full h-auto opacity-90"
+                  animate={shouldReduceMotion ? {} : { rotate: 360 }}
+                  transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+                >
+                  {tickMarks.map((t, i) => (
+                    <line
+                      key={i}
+                      x1={t.x1}
+                      y1={t.y1}
+                      x2={t.x2}
+                      y2={t.y2}
+                      stroke={t.major ? '#1D3A8A' : '#B8C7E4'}
+                      strokeWidth={t.major ? '2.2' : '1.4'}
+                      strokeLinecap="round"
+                    />
+                  ))}
+                </motion.svg>
+              </div>
+
+              <div className="relative z-10 mx-auto max-w-xl px-4">
+                <div className="eyebrow-pill">
+                  <Globe2 size={12} className="text-[#B91C1C]" />
+                  <span>Popular Destinations</span>
+                </div>
+
+                <h2 className="mt-5 font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.035em] text-[#0F172A] leading-[1.12]">
+                  Top Countries for Indian Students
+                </h2>
+
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#475569]">
+                  Explore premier global education hubs. Click any country on the arc for admissions, tuition fees, top courses, and post-study work rights.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => shiftArc(-1)}
+                    aria-label="Previous destination"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBD7EC] bg-white text-[#172E6E] shadow-xs transition hover:bg-[#F3F6FC] cursor-pointer"
+                  >
+                    <ChevronLeft size={17} />
+                  </button>
+
+                  <Link to="/destinations" className="btn-sand-pill">
+                    <span>Explore All Destinations</span>
+                    <span className="pill-icon">
+                      <ChevronsRight size={15} />
+                    </span>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => shiftArc(1)}
+                    aria-label="Next destination"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CBD7EC] bg-white text-[#172E6E] shadow-xs transition hover:bg-[#F3F6FC] cursor-pointer"
+                  >
+                    <ChevronRight size={17} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WARM CREAM SECTION — HOW VIC WORKS */}
+      <section className="section-pad bg-[#F3F6FC] editorial-dot-bg border-y border-[#DCE4F2]">
+        <div className="container-shell">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-xl">
+              <div className="eyebrow-pill !bg-white">
+                <Compass size={12} className="text-[#B91C1C]" />
+                <span>How VIC Works</span>
+              </div>
+              <h2 className="section-title">
+                Your journey to studying abroad starts here
+              </h2>
+            </div>
+            <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#475569]">
+              A calm, step-by-step roadmap engineered to turn your international degree goal into confirmed admission and visa approval.
             </p>
           </div>
 
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#D6D0E8]">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {homeHowItWorks.map((st, i) => (
               <motion.div
                 key={st.step}
-                initial={shouldReduceMotion ? {} : { opacity: 0, y: 18 }}
+                initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: i * 0.06 }}
-                className={`flex flex-col border-r border-b border-[#D6D0E8] bg-white p-6 ${
+                className={`rect-card rect-card-accent p-6 shadow-xs transition hover:-translate-y-1 hover:shadow-card flex flex-col justify-between ${
                   i === homeHowItWorks.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
                 }`}
               >
-                <span className="font-display text-2xl font-bold text-[#B52D1E]">{st.step}</span>
-                <h3 className="mt-3 text-base font-bold text-[#14102E]">{st.title}</h3>
-                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#575273]">
-                  {st.description}
-                </p>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-none bg-[#E8EEF9] border border-[#CBD7EC] font-display text-xs font-extrabold text-[#172E6E]">
+                      {st.step}
+                    </span>
+                    <span className="h-[1px] w-8 bg-[#CBD7EC]" />
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-[#0F172A]">{st.title}</h3>
+                  <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[#475569]">
+                    {st.description}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. GOOGLE REVIEWS / SUCCESS STORIES */}
-      <section id="reviews" className="section-pad scroll-mt-24 bg-white">
+      {/* 4. SERVICES OVERVIEW */}
+      <section className="section-pad bg-[#FFFFFF]">
         <div className="container-shell">
-          <GoogleReviews />
+          <div className="text-center max-w-2xl mx-auto">
+            <div className="eyebrow-pill">
+              <GraduationCap size={12} className="text-[#B91C1C]" />
+              <span>Our Expertise</span>
+            </div>
+            <h2 className="section-title">Comprehensive Study Abroad Services</h2>
+            <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
+              <span className="h-[1px] w-10 bg-[#CBD7EC]" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#C82828]" />
+              <span className="h-[1px] w-10 bg-[#CBD7EC]" />
+            </div>
+            <p className="mt-3 text-[#475569] text-sm sm:text-base leading-relaxed">
+              End-to-end guidance designed to simplify every phase of your international education journey.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {topServices.map((svc, i) => {
+              const Icon = svc.icon
+              return (
+                <motion.article
+                  key={svc.title}
+                  initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: i * 0.05 }}
+                  className="group rect-card rect-card-accent flex flex-col justify-between p-7 transition-all duration-200 hover:bg-[#F3F6FC] hover:border-[#CBD7EC] hover:-translate-y-1 hover:shadow-card"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-none bg-[#F0F4FC] border border-[#DCE4F2] text-[#1D3A8A] group-hover:bg-[#172E6E] group-hover:text-[#FFFFFF] group-hover:border-[#172E6E] transition-colors duration-200">
+                        <Icon size={21} strokeWidth={1.8} />
+                      </div>
+                      <span className="font-display text-xs font-bold text-[#64748B]">0{i + 1}</span>
+                    </div>
+                    <h3 className="mt-5 text-lg font-bold text-[#0F172A]">{svc.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">{svc.desc}</p>
+                  </div>
+
+                  <Link
+                    to={svc.anchor}
+                    className="mt-6 pt-4 border-t border-[#DCE4F2] inline-flex items-center justify-between text-sm font-bold text-[#1D3A8A] group-hover:text-[#B91C1C] transition-colors"
+                  >
+                    <span>Learn more</span>
+                    <ArrowUpRight size={15} />
+                  </Link>
+                </motion.article>
+              )
+            })}
+
+            {/* Warm Espresso Full Support Card */}
+            <motion.div
+              initial={shouldReduceMotion ? {} : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.28 }}
+              className="hero-haven editorial-grid-bg flex flex-col justify-between rounded-none border-t-2 border-t-[#FCA5A5] p-7 text-white shadow-soft"
+            >
+              <div>
+                <span className="eyebrow-pill-dark">Full Support</span>
+                <h3 className="mt-4 text-xl font-bold text-white">Explore All Guidance Areas</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#DBEAFE]/80">
+                  Including scholarships, education loans, forex assistance, and pre-departure accommodation support.
+                </p>
+              </div>
+
+              <div className="mt-6">
+                <Link to="/services" className="btn-cream-pill">
+                  <span>View All Services</span>
+                  <span className="pill-icon">
+                    <ChevronsRight size={15} />
+                  </span>
+                </Link>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* 6. FAQ ACCORDION */}
-      <section className="section-pad bg-[#F4F2FA] border-t border-[#E5E1F2]">
+      {/* 5. FAQ ACCORDION */}
+      <section className="section-pad bg-[#F3F6FC] border-y border-[#DCE4F2]">
         <div className="container-shell">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="eyebrow">COMMON QUESTIONS</p>
+            <div className="eyebrow-pill !bg-white">
+              <span>Common Questions</span>
+            </div>
             <h2 className="section-title">Frequently Asked Questions</h2>
-            <p className="mt-3 text-[#575273] text-sm sm:text-base">
+            <p className="mt-3 text-[#475569] text-sm sm:text-base">
               Clear answers regarding fees, eligibility, intakes, and student visas.
             </p>
           </div>
@@ -478,40 +605,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. FINAL CTA BANNER & COUNSELLING FORM — Dark Indigo Details Card + Crisp Form */}
-      <section id="book-counselling" className="section-pad scroll-mt-24 bg-white border-t border-[#E5E1F2]">
+      {/* 6. GOOGLE REVIEWS */}
+      <section id="reviews" className="section-pad scroll-mt-24 bg-[#FFFFFF]">
+        <div className="container-shell">
+          <GoogleReviews />
+        </div>
+      </section>
+
+      {/* 7. FINAL CTA & COUNSELLING FORM */}
+      <section id="book-counselling" className="section-pad scroll-mt-24 bg-[#F3F6FC] editorial-dot-bg border-t border-[#DCE4F2]">
         <div className="container-shell grid items-start gap-10 lg:grid-cols-[.88fr_1.12fr]">
-          {/* Left Column: Dark Indigo Card */}
-          <div className="rounded-2xl bg-[#1E1550] p-8 sm:p-10 text-white shadow-xl">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF9A8B]">
-              START YOUR APPLICATION
-            </span>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+          {/* Left Column: Warm Espresso Rectangular Info Card */}
+          <div className="hero-haven editorial-grid-bg rounded-none border-t-2 border-t-[#FCA5A5] p-8 sm:p-10 text-white shadow-soft">
+            <span className="eyebrow-pill-dark">Start Your Application</span>
+            <h2 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
               Ready to start? Talk to a counsellor today.
             </h2>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/80">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#DBEAFE]/85">
               Share your details for a 1-on-1 profile evaluation. Our senior advisors will help you evaluate universities, entry prerequisites, and post-study opportunities.
             </p>
 
             <div className="mt-7 space-y-3.5 border-t border-white/15 pt-6">
               <div className="flex items-start gap-3 text-sm font-medium text-white/90">
-                <CheckCircle2 size={18} className="text-[#FF9A8B] shrink-0 mt-0.5" />
+                <CheckCircle2 size={18} className="text-[#FCA5A5] shrink-0 mt-0.5" />
                 <span>Zero service charges for initial profile evaluation</span>
               </div>
               <div className="flex items-start gap-3 text-sm font-medium text-white/90">
-                <CheckCircle2 size={18} className="text-[#FF9A8B] shrink-0 mt-0.5" />
-                <span>Enquiries delivered directly to <strong className="text-[#FF9A8B] font-bold">apply@vicoverseas.com</strong></span>
+                <CheckCircle2 size={18} className="text-[#FCA5A5] shrink-0 mt-0.5" />
+                <span>Enquiries delivered directly to <strong className="text-[#FCA5A5] font-bold">apply@vicoverseas.com</strong></span>
               </div>
               <div className="flex items-start gap-3 text-sm font-medium text-white/90">
-                <CheckCircle2 size={18} className="text-[#FF9A8B] shrink-0 mt-0.5" />
+                <CheckCircle2 size={18} className="text-[#FCA5A5] shrink-0 mt-0.5" />
                 <span>In-person sessions in Devarayamjal, Hyderabad or virtual Zoom counselling</span>
               </div>
             </div>
 
-            {/* Instant WhatsApp alternative */}
-            <div className="mt-8 rounded-xl bg-white/10 border border-white/15 p-5">
+            <div className="mt-8 glass-card-warm p-5">
               <h4 className="font-bold text-white text-sm">Prefer an immediate chat?</h4>
-              <p className="mt-1 text-xs text-white/75">
+              <p className="mt-1 text-xs text-[#DBEAFE]/80">
                 Connect directly with our study abroad helpdesk on WhatsApp for instant guidance.
               </p>
               <a
@@ -526,25 +657,25 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Column: LeadForm */}
+          {/* Right Column: LeadForm (Zoho Mail + WhatsApp) */}
           <div>
             <LeadForm />
           </div>
         </div>
       </section>
 
-      {/* 8. COMPACT VISIT OUR OFFICE STRIP */}
-      <section className="bg-[#F1EFFD] border-t border-[#E5E1F2] py-6">
+      {/* 9. COMPACT VISIT OUR OFFICE STRIP */}
+      <section className="bg-[#E8EEF9]/70 border-t border-[#CBD7EC] py-6">
         <div className="container-shell flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 text-center sm:text-left">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#3B2A9E] shadow-xs border border-[#E5E1F2]">
-              <MapPin size={21} />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none bg-white text-[#172E6E] shadow-xs border border-[#CBD7EC]">
+              <MapPin size={20} />
             </div>
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#B52D1E] block">
-                VISIT OUR OFFICE
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#B91C1C] block">
+                Visit Our Office
               </span>
-              <p className="text-sm font-bold text-[#14102E]">
+              <p className="text-sm font-bold text-[#0F172A]">
                 Area: {officeContact.displayAddress}
               </p>
             </div>
@@ -554,15 +685,16 @@ export default function Home() {
             href={officeContact.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-outline inline-flex items-center gap-2 py-2.5 px-5 text-xs font-extrabold uppercase tracking-wider"
+            className="btn-sand-pill !bg-white hover:!bg-[#F3F6FC]"
           >
             <span>Open in Google Maps</span>
-            <ArrowUpRight size={14} />
+            <span className="pill-icon">
+              <ArrowUpRight size={14} />
+            </span>
           </a>
         </div>
       </section>
 
-      {/* Country Detail Modal */}
       <CountryModal
         country={selectedCountry}
         isOpen={modalOpen}

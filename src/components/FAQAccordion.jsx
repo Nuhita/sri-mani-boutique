@@ -11,7 +11,7 @@ export default function FAQAccordion({ items }) {
   }
 
   return (
-    <div className="mx-auto max-w-3xl divide-y divide-slate-200 rounded-3xl border border-vic-purple/10 bg-white p-6 sm:p-8 shadow-sm">
+    <div className="mx-auto max-w-3xl divide-y divide-[#DCE4F2] rect-card border-t-2 border-t-[#C82828] p-6 sm:p-8 shadow-xs">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx
         return (

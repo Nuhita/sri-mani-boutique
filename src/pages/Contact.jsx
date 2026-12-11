@@ -51,12 +51,15 @@ export default function Contact() {
   const [submittedName, setSubmittedName] = useState('')
   const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState('')
 
-  // Pre-fill country if query param exists (e.g., /contact?country=uk)
+  // Pre-fill country if query param exists (e.g., /contact?country=uk or /contact?country=germany)
   useEffect(() => {
     const countryParam = searchParams.get('country')
     if (countryParam) {
+      const target = countryParam.toLowerCase()
       const match = destinations.find(
-        (c) => c.slug.toLowerCase() === countryParam.toLowerCase()
+        (c) =>
+          c.slug.toLowerCase() === target ||
+          c.aliases?.some((a) => a.toLowerCase() === target)
       )
       if (match) {
         setForm((prev) => ({ ...prev, country: match.name }))
@@ -147,27 +150,58 @@ export default function Contact() {
         description="Get in touch with VIC Overseas Education. Book a free study abroad counselling session via form, WhatsApp (+91 91085 60255), phone, or visit our Secunderabad office."
       />
 
-      {/* Header Banner */}
-      <section className="page-header-indigo relative overflow-hidden py-16 sm:py-20">
-        <div className="container-shell">
-          <p className="eyebrow-light">GET IN TOUCH</p>
-          <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Let’s Talk About Your Study Abroad Ambitions
-          </h1>
-          <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
-            Have questions about countries, test prep, universities, or visas? Connect directly with our advisory desk or visit our office in Devarayamjal, Hyderabad.
-          </p>
+      {/* Warm Espresso-to-Golden-Amber Hero */}
+      <section className="hero-haven editorial-grid-bg relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-18">
+        <div
+          className="pointer-events-none absolute -top-20 right-[8%] h-[420px] w-[420px] rounded-full bg-[#C82828]/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="container-shell relative z-10">
+          <div className="max-w-3xl">
+            <p className="eyebrow-light">GET IN TOUCH</p>
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] text-[#FFFFFF] leading-[1.08]">
+              Let’s talk about your
+              <span className="block text-[#FCA5A5]">study abroad ambitions</span>
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[#DBEAFE]/85">
+              Have questions about countries, test prep, universities, or visas? Connect directly with our advisory desk or visit our office in Devarayamjal, Hyderabad.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-3 max-w-2xl">
+            <a href={`tel:${social.phoneTel}`} className="glass-card-warm px-4 py-3.5 flex items-start gap-2.5 hover:bg-white/15 transition">
+              <Phone size={15} className="text-[#FCA5A5] shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-white leading-tight">Call Advisors</p>
+                <p className="mt-1 text-[11px] text-[#DBEAFE]/80">{social.phoneDisplay}</p>
+              </div>
+            </a>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="glass-card-warm px-4 py-3.5 flex items-start gap-2.5 hover:bg-white/15 transition">
+              <FaWhatsapp size={15} className="text-[#25D366] shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-white leading-tight">WhatsApp</p>
+                <p className="mt-1 text-[11px] text-[#DBEAFE]/80">Instant Reply</p>
+              </div>
+            </a>
+            <a href="mailto:apply@vicoverseas.com" className="glass-card-warm px-4 py-3.5 flex items-start gap-2.5 hover:bg-white/15 transition">
+              <Mail size={15} className="text-[#FCA5A5] shrink-0 mt-0.5" />
+              <div>
+                <p className="text-xs font-bold text-white leading-tight">Admissions Email</p>
+                <p className="mt-1 text-[11px] text-[#DBEAFE]/80">apply@vicoverseas.com</p>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Main Grid: Form + Contact Info */}
-      <section id="book-counselling" className="section-pad scroll-mt-28 bg-white">
-        <div className="container-shell grid gap-12 lg:grid-cols-12 items-start">
+      <section id="book-counselling" className="section-pad scroll-mt-28 bg-[#FFFFFF]">
+        <div className="container-shell grid gap-10 lg:grid-cols-12 items-start">
           {/* Left Column: Short Conversion Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white p-6 sm:p-10 border border-vic-purple/15 shadow-sm">
-              <span className="text-xs font-bold uppercase tracking-wider text-vic-purple">DIRECT ENQUIRY</span>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-black text-vic-ink">
+            <div className="rect-card border-t-2 border-t-[#C82828] p-6 sm:p-10 shadow-soft">
+              <span className="eyebrow-pill">Direct Enquiry</span>
+              <h2 className="mt-4 font-display text-2xl sm:text-3xl font-bold text-[#0F172A]">
                 Book Your Free Counselling Session
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-slate-500">
@@ -221,7 +255,7 @@ export default function Contact() {
                       placeholder="e.g. Rahul Sharma"
                       value={form.name}
                       onChange={update}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                      className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
                     />
                   </div>
 
@@ -237,7 +271,7 @@ export default function Contact() {
                         placeholder="10-digit number"
                         value={form.phone}
                         onChange={update}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                        className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
                       />
                     </div>
                     <div>
@@ -251,7 +285,7 @@ export default function Contact() {
                         placeholder="you@example.com"
                         value={form.email}
                         onChange={update}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                        className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
                       />
                     </div>
                   </div>
@@ -265,7 +299,7 @@ export default function Contact() {
                         name="country"
                         value={form.country}
                         onChange={update}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                        className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
                       >
                         <option value="">Select Target Country</option>
                         {destinations.map((d) => (
@@ -284,7 +318,7 @@ export default function Contact() {
                         name="courseLevel"
                         value={form.courseLevel}
                         onChange={update}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                        className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
                       >
                         <option value="Masters / Postgraduate">Masters / Postgraduate (MS / MA / MSc)</option>
                         <option value="Bachelors / Undergraduate">Bachelors / Undergraduate (BS / BA)</option>
@@ -305,7 +339,7 @@ export default function Contact() {
                       placeholder="Tell us about your target intake, academic field, or specific questions..."
                       value={form.message}
                       onChange={update}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                      className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
                     />
                   </div>
 
@@ -345,20 +379,21 @@ export default function Contact() {
 
           {/* Right Column: Direct Contact Details & Working Hours */}
           <div className="lg:col-span-5 space-y-6">
-            {/* Direct Options Card */}
-            <div className="rounded-3xl bg-[#F9F8FD] p-6 sm:p-8 border border-vic-purple/10">
-              <h3 className="text-xl font-black text-vic-ink">Direct Contact Options</h3>
-              <div className="mt-6 space-y-4 text-sm text-slate-700">
+            {/* Direct Options Card — Warm Espresso Havenly Style */}
+            <div className="hero-haven editorial-grid-bg rounded-none border-t-2 border-t-[#FCA5A5] p-6 sm:p-8 text-white shadow-soft">
+              <span className="eyebrow-pill-dark">Direct Connect</span>
+              <h3 className="mt-3 font-display text-xl font-bold text-white">Direct Contact Options</h3>
+              <div className="mt-5 space-y-3 text-sm">
                 <a
                   href={`tel:${social.phoneTel}`}
-                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-200/80 hover:border-vic-purple transition group"
+                  className="glass-card-warm flex items-center gap-3.5 p-3.5 hover:bg-white/15 transition group"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vic-lilac text-vic-purple group-hover:bg-vic-purple group-hover:text-white transition">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#FFFFFF] text-[#172E6E]">
                     <Phone size={18} />
                   </span>
                   <div>
-                    <span className="block text-xs text-slate-500 font-semibold">Call Our Advisors</span>
-                    <strong className="text-vic-ink">{social.phoneDisplay}</strong>
+                    <span className="block text-[11px] text-[#FCA5A5] font-semibold">Call Our Advisors</span>
+                    <strong className="text-white">{social.phoneDisplay}</strong>
                   </div>
                 </a>
 
@@ -366,45 +401,45 @@ export default function Contact() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-200/80 hover:border-[#25D366] transition group"
+                  className="glass-card-warm flex items-center gap-3.5 p-3.5 hover:bg-white/15 transition group"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#25D366]/10 text-[#25D366] group-hover:bg-[#25D366] group-hover:text-white transition">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#25D366] text-white">
                     <FaWhatsapp size={20} />
                   </span>
                   <div>
-                    <span className="block text-xs text-slate-500 font-semibold">WhatsApp Chat</span>
-                    <strong className="text-vic-ink">+91 91085 60255 (Instant Reply)</strong>
+                    <span className="block text-[11px] text-[#FCA5A5] font-semibold">WhatsApp Chat</span>
+                    <strong className="text-white">+91 91085 60255 (Instant Reply)</strong>
                   </div>
                 </a>
 
                 <a
                   href="mailto:apply@vicoverseas.com"
-                  className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-slate-200/80 hover:border-vic-purple transition group"
+                  className="glass-card-warm flex items-center gap-3.5 p-3.5 hover:bg-white/15 transition group"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-vic-lilac text-vic-purple group-hover:bg-vic-purple group-hover:text-white transition">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-[#FFFFFF] text-[#172E6E]">
                     <Mail size={18} />
                   </span>
                   <div>
-                    <span className="block text-xs text-slate-500 font-semibold">Admissions Email</span>
-                    <strong className="text-vic-ink">apply@vicoverseas.com</strong>
+                    <span className="block text-[11px] text-[#FCA5A5] font-semibold">Admissions Email</span>
+                    <strong className="text-white">apply@vicoverseas.com</strong>
                   </div>
                 </a>
               </div>
 
               {/* Working Hours */}
-              <div className="mt-6 pt-5 border-t border-slate-200/80 flex items-start gap-3 text-xs sm:text-sm text-slate-600">
-                <Clock size={18} className="text-vic-purple shrink-0 mt-0.5" />
+              <div className="mt-6 pt-5 border-t border-white/15 flex items-start gap-3 text-xs sm:text-sm text-[#DBEAFE]/85">
+                <Clock size={17} className="text-[#FCA5A5] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="block text-vic-ink">Office Working Hours</strong>
+                  <strong className="block text-white">Office Working Hours</strong>
                   <span>{officeContact.hours.weekdays}</span>
-                  <span className="block text-slate-600">{officeContact.hours.saturday}</span>
-                  <span className="block text-slate-500 text-xs mt-0.5">{officeContact.hours.sunday}</span>
+                  <span className="block">{officeContact.hours.saturday}</span>
+                  <span className="block text-[#FCA5A5]/75 text-xs mt-0.5">{officeContact.hours.sunday}</span>
                 </div>
               </div>
 
               {/* Social Channels */}
-              <div className="mt-6 pt-5 border-t border-slate-200/80">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+              <div className="mt-6 pt-5 border-t border-white/15">
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCA5A5] mb-3">
                   Official Social Channels
                 </p>
                 <div className="flex gap-3">
@@ -413,9 +448,9 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Follow VIC Overseas on Instagram"
-                    className="flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:border-[#E4405F] hover:text-[#E4405F] transition"
+                    className="flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2 text-xs font-bold text-white hover:bg-[#FFFFFF] hover:text-[#0D1B44] transition"
                   >
-                    <FaInstagram size={16} />
+                    <FaInstagram size={15} />
                     <span>Instagram</span>
                   </a>
                   <a
@@ -423,20 +458,20 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Connect with VIC Overseas on LinkedIn"
-                    className="flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:border-[#0A66C2] hover:text-[#0A66C2] transition"
+                    className="flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2 text-xs font-bold text-white hover:bg-[#FFFFFF] hover:text-[#0D1B44] transition"
                   >
-                    <FaLinkedinIn size={15} />
+                    <FaLinkedinIn size={14} />
                     <span>LinkedIn</span>
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Address Card (Lavender Mist Surface, 16px radius, no shadow) */}
-            <div className="rounded-[16px] bg-[#F1EFFD] p-6 border border-vic-purple/15 space-y-4">
+            {/* Address Card (Warm Sand Surface — Crisp Rectangle) */}
+            <div className="rounded-none bg-[#E8EEF9]/65 p-6 border border-[#CBD7EC] border-t-2 border-t-[#C82828] space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-vic-purple">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-white border border-[#CBD7EC] text-vic-purple">
                     <MapPin size={20} />
                   </div>
                   <div>
@@ -464,7 +499,7 @@ export default function Contact() {
               </div>
 
               {/* Embedded Google Map */}
-              <div className="overflow-hidden rounded-[14px] border border-vic-purple/15 h-48 bg-white">
+              <div className="overflow-hidden rounded-none border border-[#CBD7EC] h-48 bg-white">
                 <iframe
                   title="VIC Overseas Education Devarayamjal Office Location Map"
                   src={officeContact.mapsEmbedUrl}
@@ -482,18 +517,18 @@ export default function Contact() {
       </section>
 
       {/* Mini FAQ Section */}
-      <section className="section-pad bg-[#F9F8FD] border-t border-vic-purple/10">
+      <section className="section-pad bg-[#F3F6FC] editorial-dot-bg border-t border-[#DCE4F2]">
         <div className="container-shell max-w-4xl mx-auto">
           <div className="text-center mb-8">
-            <span className="text-xs font-bold uppercase tracking-wider text-vic-purple">QUICK ANSWERS</span>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-black text-vic-ink">
+            <span className="eyebrow-pill !bg-white">Quick Answers</span>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-[#0F172A]">
               Frequently Asked Questions Before You Connect
             </h2>
           </div>
 
           <div className="grid gap-4">
             {miniFaqs.map((faq, idx) => (
-              <div key={idx} className="rounded-2xl bg-white p-5 sm:p-6 border border-vic-purple/10 shadow-xs">
+              <div key={idx} className="rect-card rect-card-accent p-5 sm:p-6 shadow-xs">
                 <h3 className="font-extrabold text-vic-ink text-base flex items-start gap-2.5">
                   <HelpCircle size={18} className="text-vic-purple shrink-0 mt-0.5" />
                   <span>{faq.q}</span>

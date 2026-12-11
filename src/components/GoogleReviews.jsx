@@ -30,7 +30,7 @@ export default function GoogleReviews({ compact = false }) {
   // Allows reading all reviews directly in place without navigating away
   if (compact) {
     return (
-      <div className="rounded-3xl border border-vic-purple/10 bg-white p-6 shadow-sm">
+      <div className="rect-card border-t-2 border-t-[#C82828] p-6 shadow-xs">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 border border-slate-100 shadow-xs">
@@ -205,7 +205,7 @@ function ReviewCard({ rev, shouldReduceMotion }) {
       viewport={{ once: true, amount: 0.15 }}
       whileHover={shouldReduceMotion ? {} : { y: -6 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="service-card flex flex-col justify-between"
+      className="rect-card rect-card-accent p-6 shadow-xs hover:bg-[#F3F6FC] hover:shadow-card transition-all flex flex-col justify-between"
     >
       <div>
         {/* Reviewer Header: Initials Avatar + Name & Label */}

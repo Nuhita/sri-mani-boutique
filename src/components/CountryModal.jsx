@@ -50,7 +50,7 @@ export default function CountryModal({ country, isOpen, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0, scale: 1 } : { opacity: 0, scale: 0.95, y: 16 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl border border-slate-100 my-8 max-h-[90vh] flex flex-col"
+            className="relative z-10 w-full max-w-3xl overflow-hidden rounded-none bg-white shadow-2xl border border-[#CBD7EC] border-t-2 border-t-[#C82828] my-8 max-h-[90vh] flex flex-col"
           >
             {/* Header with image */}
             <div className="relative h-48 sm:h-56 shrink-0 bg-slate-900 overflow-hidden">
@@ -90,37 +90,66 @@ export default function CountryModal({ country, isOpen, onClose }) {
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
               {/* Quick Metrics Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 flex flex-col justify-between">
+                <div className="rounded-none bg-[#F3F6FC] p-4 border border-[#DCE4F2] flex flex-col justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Tuition Fee (approx)</p>
                   <p className="mt-1.5 text-sm font-extrabold text-vic-ink leading-snug break-words">
                     {country.tuitionRange} (approx)
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 flex flex-col justify-between">
+                <div className="rounded-none bg-[#F3F6FC] p-4 border border-[#DCE4F2] flex flex-col justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Duration (Bachelors & Masters)</p>
                   <p className="mt-1.5 text-sm font-extrabold text-vic-ink leading-snug break-words">
                     {country.duration}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 flex flex-col justify-between">
+                <div className="rounded-none bg-[#F3F6FC] p-4 border border-[#DCE4F2] flex flex-col justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Intakes</p>
                   <p className="mt-1.5 text-sm font-extrabold text-vic-ink leading-snug break-words">
                     {country.intakes}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 flex flex-col justify-between">
+                <div className="rounded-none bg-[#F3F6FC] p-4 border border-[#DCE4F2] flex flex-col justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Post-Study Work</p>
                   <p className="mt-1.5 text-sm font-extrabold text-vic-ink leading-snug break-words">
                     {country.workRights?.split('.')[1]?.trim() || country.workRights?.split('.')[0] || 'Available'}
                   </p>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 sm:col-span-2 flex flex-col justify-between">
+                <div className="rounded-none bg-[#F3F6FC] p-4 border border-[#DCE4F2] sm:col-span-2 flex flex-col justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Accepted Exams</p>
                   <p className="mt-1.5 text-sm font-extrabold text-vic-ink leading-snug break-words">
                     {country.acceptedExams}
                   </p>
                 </div>
               </div>
+
+              {/* Grouped Countries Grid (for Europe) */}
+              {country.includedCountries?.length > 0 && (
+                <div>
+                  <h3 className="text-base font-extrabold text-vic-ink">
+                    Included European Destinations ({country.includedCountries.length})
+                  </h3>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {country.includedCountries.map((sub) => (
+                      <div
+                        key={sub.name}
+                        className="rounded-none border border-[#DCE4F2] bg-[#F3F6FC] p-3.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-sm text-[#0F172A]">
+                            {sub.flag} {sub.name}
+                          </span>
+                          <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#172E6E] border border-[#DCE4F2]">
+                            {sub.tuition}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-xs text-[#475569] leading-snug">
+                          {sub.highlight}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Why Study Here (3 Bullets) */}
               <div>
@@ -129,7 +158,7 @@ export default function CountryModal({ country, isOpen, onClose }) {
                 </h3>
                 <div className="mt-3 space-y-2.5">
                   {country.whyStudy?.map((bullet, idx) => (
-                    <div key={idx} className="flex items-start gap-3 rounded-xl bg-vic-lilac/40 p-3 text-sm text-slate-700">
+                    <div key={idx} className="flex items-start gap-3 rounded-none bg-[#F3F6FC] border-l-2 border-l-[#C82828] p-3 text-sm text-[#1E293B]">
                       <CheckCircle2 size={18} className="text-vic-purple shrink-0 mt-0.5" />
                       <span>{bullet}</span>
                     </div>
@@ -155,7 +184,7 @@ export default function CountryModal({ country, isOpen, onClose }) {
               </div>
 
               {/* Work Rights & Visa Overview */}
-              <div className="rounded-2xl border border-vic-purple/15 bg-white p-4">
+              <div className="rounded-none border border-[#DCE4F2] border-l-2 border-l-[#172E6E] bg-white p-4">
                 <div className="flex items-center gap-2 text-sm font-bold text-vic-purple mb-1">
                   <Briefcase size={16} />
                   <span>Work Rights & Post-Study Visas</span>

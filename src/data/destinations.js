@@ -34,7 +34,7 @@ export const destinations = [
     flag: '🇬🇧',
     image: '/images/countries/uk.jpg',
     summary: 'Historic academic prestige, intensive 1-year master’s programmes, and 2-year post-study work visa.',
-    region: 'Europe',
+    region: 'United Kingdom',
     whyStudy: [
       'Time-efficient degree structures: 3-year undergraduate and intensive 1-year master’s degrees.',
       'Russell Group universities offering internationally celebrated teaching and research credentials.',
@@ -140,123 +140,79 @@ export const destinations = [
     comparisonRank: 'Tier 2 Emerging'
   },
   {
-    name: 'Ireland',
-    slug: 'ireland',
-    code: 'IRL',
-    flag: '🇮🇪',
-    image: '/images/countries/ireland.jpg',
-    summary: 'The Silicon Valley of Europe with European HQs of Google, Meta, Pfizer, and a 2-year stay-back visa.',
-    region: 'Europe',
-    whyStudy: [
-      'English-speaking European economic powerhouse with high concentration of multinational employers.',
-      'Third Level Graduate Scheme grants 2-year post-study work visas for master’s graduates.',
-      'Rich academic legacy with globally respected universities in Dublin, Cork, and Galway.'
-    ],
-    popularCourses: [
-      'Computer Science & Cloud Systems',
-      'Pharmaceutical Sciences & Biotechnology',
-      'Data Analytics & FinTech',
-      'Digital Marketing & Business Strategy',
-      'Biomedical Device Engineering'
-    ],
-    tuitionRange: '€11,000 – €26,000 / year',
-    livingCostRange: '€10,000 – €14,000 / year',
-    intakes: 'Autumn (September), Spring (January/February limited)',
-    acceptedExams: 'IELTS (6.5+), PTE (63+), TOEFL (88+), Duolingo (110+)',
-    workRights: '20 hours/week during term. 2 years post-study stayback for master’s graduates.',
-    duration: 'Bachelors: 3–4 Years | Masters: 1 Year',
-    comparisonRank: 'Tier 2 Emerging'
-  },
-  {
-    name: 'France',
-    slug: 'france',
-    code: 'FRA',
-    flag: '🇫🇷',
+    name: 'Europe',
+    slug: 'europe',
+    code: 'EUR',
+    flag: '🇪🇺',
     image: '/images/countries/france.jpg',
-    summary: 'Top-ranked European business schools, subsidized tuition, and 500+ English-taught Master’s degrees.',
+    summary: 'Grouped European study hubs — Ireland, Germany, France, Italy, Netherlands & Sweden — with affordable tuition and English-taught degrees.',
     region: 'Europe',
+    aliases: ['ireland', 'germany', 'france', 'italy', 'netherlands', 'sweden'],
+    includedCountries: [
+      {
+        name: 'Ireland',
+        flag: '🇮🇪',
+        highlight: 'European Tech & Pharma HQ • 2-Year Stay-Back Visa',
+        tuition: '€11,000 – €26,000 / yr'
+      },
+      {
+        name: 'Germany',
+        flag: '🇩🇪',
+        highlight: 'Engineering & Research Excellence • Low/Zero Public Tuition',
+        tuition: '€0 – €3,000 / yr (Public)'
+      },
+      {
+        name: 'France',
+        flag: '🇫🇷',
+        highlight: 'Grandes Écoles Business, Luxury & AI • 2-Year APS Visa',
+        tuition: '€8,000 – €22,000 / yr'
+      },
+      {
+        name: 'Italy',
+        flag: '🇮🇹',
+        highlight: 'Design, Automotive & Medicine (IMAT) • DSU Scholarships',
+        tuition: '€1,000 – €4,000 / yr (Public)'
+      },
+      {
+        name: 'Netherlands',
+        flag: '🇳🇱',
+        highlight: '2,100+ English Programmes • 1-Year Zoekjaar Visa',
+        tuition: '€8,000 – €19,000 / yr'
+      },
+      {
+        name: 'Sweden',
+        flag: '🇸🇪',
+        highlight: 'CleanTech, Innovation & Startups • 12-Month Job Search Visa',
+        tuition: '€8,000 – €14,000 / yr'
+      }
+    ],
     whyStudy: [
-      'Global leader in luxury management, culinary arts, fashion, and triple-accredited business schools.',
-      'Generous state student housing subsidies (CAF) helping reduce living expenditure.',
-      '2-year post-study work permit (APS) and favourable 5-year Schengen circulation visa for Indian alumni.'
+      'Choose across Ireland, Germany, France, Italy, the Netherlands, and Sweden with thousands of 100% English-taught Bachelors & Masters degrees.',
+      'Highly affordable public university tuition, state housing support (CAF in France), and regional scholarships (DSU in Italy).',
+      'Generous post-study stay-back options (1–2 years) plus Schengen mobility across major European tech, engineering, and business hubs.'
     ],
     popularCourses: [
-      'Luxury Brand Management & Fashion',
-      'Grandes Écoles Masters in Management (MiM)',
-      'Artificial Intelligence & Aerospace Engineering',
-      'International Hospitality Management',
-      'Culinary Arts & Wine Management'
+      'Computer Science, Cloud & AI',
+      'Automotive, Aerospace & Mechanical Engineering',
+      'International Business, FinTech & Luxury Management',
+      'Pharmaceutical Sciences & Biotechnology',
+      'Fashion, Architecture & Industrial Design',
+      'Sustainable Energy & Supply Chain'
     ],
-    tuitionRange: '€8,000 – €22,000 / year (Private/Business) | Low in Public Universities',
-    livingCostRange: '€8,000 – €12,000 / year',
-    intakes: 'Fall (September/October), Spring (January/February)',
-    acceptedExams: 'IELTS (6.0+), PTE (58+), TOEFL (80+), GMAT/GRE (optional for select MiM)',
-    workRights: 'Part-time allowed up to 964 hours/year. 2-year post-study work search visa.',
-    duration: 'Bachelors: 3 Years | Masters: 1–2 Years',
-    comparisonRank: 'Specialist Leader'
-  },
-  {
-    name: 'Italy',
-    slug: 'italy',
-    code: 'ITA',
-    flag: '🇮🇹',
-    image: '/images/countries/italy.jpg',
-    summary: 'Centuries-old universities, highly affordable tuition, and prestigious English programmes in Design & Medicine.',
-    region: 'Europe',
-    whyStudy: [
-      'Very affordable tuition fees with numerous regional DSU need-based scholarships covering fees and stipends.',
-      'Renowned worldwide for Architecture, Industrial Design, Automotive Engineering, and Medicine (IMAT).',
-      'Dynamic lifestyle immersed in rich artistic heritage and European research hubs.'
-    ],
-    popularCourses: [
-      'Automotive & Mechanical Engineering',
-      'Fashion, Industrial & Interior Design',
-      'Medicine & Surgery (IMAT English-taught)',
-      'Economics & Sustainable Development',
-      'Architecture & Urban Planning'
-    ],
-    tuitionRange: '€1,000 – €4,000 / year (Public) | €6,000 – €18,000 (Private)',
-    livingCostRange: '€7,000 – €11,000 / year',
-    intakes: 'Autumn (September/October)',
-    acceptedExams: 'IELTS (6.0+), TOEFL (78+), IMAT (for Medicine), TOLC/TOLC-I (Engineering)',
-    workRights: '20 hours/week during studies. 1 year post-study job search visa for master’s grads.',
-    duration: 'Bachelors: 3 Years | Masters: 2 Years',
-    comparisonRank: 'High-Value / Budget Friendly'
-  },
-  {
-    name: 'Netherlands',
-    slug: 'netherlands',
-    code: 'NLD',
-    flag: '🇳🇱',
-    image: '/images/countries/netherlands.jpg',
-    summary: 'Europe’s pioneer in English-taught education, interactive problem-based learning, and 1-year orientation year.',
-    region: 'Europe',
-    whyStudy: [
-      'Over 2,100 programmes taught entirely in English with over 95% English-speaking population.',
-      'Interactive, student-centred Problem-Based Learning (PBL) developing critical workplace skills.',
-      '“Zoekjaar” (Orientation Year) visa gives graduates 1 year to secure high-skilled employment.'
-    ],
-    popularCourses: [
-      'Logistics & Supply Chain Management',
-      'Water Management & Sustainable Energy',
-      'International Business Administration',
-      'Computer Science & Human-Computer Interaction',
-      'Life Sciences & Biotechnology'
-    ],
-    tuitionRange: '€8,000 – €19,000 / year',
-    livingCostRange: '€10,000 – €14,000 / year',
-    intakes: 'September (Major), February (Limited)',
-    acceptedExams: 'IELTS (6.5+), PTE (62+), TOEFL (90+)',
-    workRights: '16 hours/week (or full-time seasonal). 1-year Zoekjaar orientation visa post-study.',
+    tuitionRange: '€1,000 – €24,000 / year (varies by country & public/private)',
+    livingCostRange: '€8,000 – €14,000 / year',
+    intakes: 'Autumn (September/October), Spring (January/February limited)',
+    acceptedExams: 'IELTS (6.0–6.5+), PTE (58–63+), TOEFL (78–90+), Duolingo / GMAT (select courses)',
+    workRights: '16–20 hours/week during studies. 1 to 2 years post-study job-search / stay-back visas depending on country.',
     duration: 'Bachelors: 3–4 Years | Masters: 1–2 Years',
-    comparisonRank: 'Tier 1 European'
+    comparisonRank: '6 European Hubs'
   },
   {
     name: 'Dubai (UAE)',
     slug: 'dubai',
     code: 'UAE',
     flag: '🇦🇪',
-    image: '/images/countries/france.jpg',
+    image: '/images/countries/ireland.jpg',
     summary: 'Global financial and business capital with international branch campuses, tax-free living, and swift visa processing.',
     region: 'Asia & Middle East',
     whyStudy: [
@@ -306,34 +262,6 @@ export const destinations = [
     workRights: '16 hours/week for eligible government universities. Long Term Visit Pass (LTVP) post-graduation.',
     duration: 'Bachelors: 3–4 Years | Masters: 1–2 Years',
     comparisonRank: 'Top Tier Asian Hub'
-  },
-  {
-    name: 'Sweden',
-    slug: 'sweden',
-    code: 'SWE',
-    flag: '🇸🇪',
-    image: '/images/countries/sweden.jpg',
-    summary: 'The birthplace of the Nobel Prize, sustainability leader, and pioneer in innovation and tech startups.',
-    region: 'Europe',
-    whyStudy: [
-      'Progressive education encouraging independent creative thinking, team collaboration, and sustainability.',
-      'Home to global innovation giants (Spotify, IKEA, Ericsson, Volvo, AstraZeneca).',
-      'Graduates can extend residence permit for up to 12 months to seek employment or start a business.'
-    ],
-    popularCourses: [
-      'Sustainable Energy & CleanTech',
-      'Software Engineering & Telecommunications',
-      'Biomedicine & Public Health',
-      'Industrial Design & Innovation Management',
-      'Environmental Engineering & Ecology'
-    ],
-    tuitionRange: 'SEK 90,000 – 160,000 / year (approx. €8,000 – €14,000)',
-    livingCostRange: 'SEK 9,000 – 12,000 / month',
-    intakes: 'Autumn (August/September), Spring (January limited)',
-    acceptedExams: 'IELTS Academic (6.5+ with no band < 5.5), PTE (62+), TOEFL (90+)',
-    workRights: 'No formal weekly hour limit during studies. 12-month post-study job search visa.',
-    duration: 'Bachelors: 3 Years | Masters: 1–2 Years',
-    comparisonRank: 'Innovation & Research Leader'
   }
 ]
 

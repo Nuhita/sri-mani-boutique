@@ -4,25 +4,41 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Royal Blue, Crimson Red & Ice-White Editorial Palette
+        haven: {
+          dark: '#0D1B44',      // Deep royal navy
+          espresso: '#172E6E',  // Primary royal blue
+          cocoa: '#1D3A8A',     // Bright royal blue midtone
+          amber: '#C82828',     // Signature crimson red accent
+          sand: '#E8EEF9',      // Crisp ice-blue pill background
+          sandHover: '#DCE6F7',
+          cream: '#F3F6FC',     // Secondary editorial section bg
+          ivory: '#FFFFFF',     // Pure crisp canvas
+          border: '#DCE4F2',    // Cool hairline border
+          ink: '#0F172A',       // Deep navy-slate headings
+          muted: '#475569'      // Clean slate body copy
+        },
+        // Mapped semantic aliases
         vic: {
-          purple: '#3B2A9E',   // Primary indigo
-          hover: '#2E1F82',    // Primary hover indigo
-          deep: '#1E1550',     // Dark indigo (Hero, Header, Dark sections)
-          darker: '#130D36',   // Deepest indigo (Footer)
-          red: '#CF3828',      // Logo red-orange accent
-          redHover: '#B52D1E', // Accent hover / AA text on light
-          coral: '#FF9A8B',    // High-contrast accent tint on dark indigo
-          lilac: '#F1EFFD',    // Soft lavender tint
-          surface: '#F4F2FA',  // Lavender-grey section background
-          surfaceAlt: '#F8F6FC',
-          border: '#E5E1F2',   // Architectural hairline border
-          ink: '#14102E',      // Near-black indigo ink
-          muted: '#575273'     // Muted indigo-grey body text
+          purple: '#1D3A8A',    // Royal blue primary
+          hover: '#12255E',     // Deeper blue hover
+          deep: '#0D1B44',      // Dark navy surfaces
+          darker: '#091230',    // Deepest footer navy
+          red: '#C82828',       // Signature crimson red
+          redHover: '#A51D1D',  // Darker crimson hover
+          coral: '#FCA5A5',     // High-contrast light red on dark blue
+          lilac: '#F0F4FC',     // Soft ice-blue tint
+          surface: '#F3F6FC',   // Ice-blue section bg
+          surfaceAlt: '#EBF0FA',
+          border: '#DCE4F2',    // Cool hairline border
+          ink: '#0F172A',       // Deep navy ink
+          muted: '#475569'      // Slate muted copy
         }
       },
       boxShadow: {
-        soft: '0 18px 55px rgba(30, 21, 80, .10)',
-        card: '0 18px 60px rgba(30, 21, 80, .08)'
+        soft: '0 18px 50px rgba(13, 27, 68, .08)',
+        card: '0 14px 40px rgba(13, 27, 68, .06)',
+        glass: '0 10px 32px rgba(9, 18, 48, .28)'
       },
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],

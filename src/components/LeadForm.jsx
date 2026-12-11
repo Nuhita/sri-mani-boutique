@@ -75,7 +75,7 @@ export default function LeadForm() {
   }
 
   return (
-    <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-8">
+    <div className="rect-card border-t-2 border-t-[#C82828] p-6 shadow-soft sm:p-8">
       {sent ? (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -156,12 +156,9 @@ export default function LeadForm() {
                 'Canada',
                 'Australia',
                 'New Zealand',
-                'Ireland',
-                'France',
-                'Italy',
-                'Netherlands',
-                'Sweden',
-                'Other European Destination',
+                'Europe (Ireland, Germany, France, Italy, Netherlands, Sweden)',
+                'Dubai (UAE)',
+                'Singapore',
                 'Not sure yet'
               ].map((x) => (
                 <option key={x} value={x}>
@@ -191,7 +188,7 @@ export default function LeadForm() {
 
           <div className="sm:col-span-2">
             {error && (
-              <p role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
+              <p role="alert" className="mb-3 rounded-none border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-700">
                 {error}
               </p>
             )}

@@ -16,8 +16,30 @@ import Contact from './pages/Contact'
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    // If navigating to an anchor hash (e.g. #test-preparation), let the anchor handler scroll
-    if (hash) return
+    if (hash) {
+      const targetId = hash.replace('#', '')
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId)
+        if (!el) return false
+        if (window.__lenis) {
+          window.__lenis.scrollTo(el, { offset: -96 })
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+        return true
+      }
+
+      // Try immediately if already on the page, and retry after AnimatePresence transition (250ms)
+      if (!scrollToTarget()) {
+        const timer1 = setTimeout(scrollToTarget, 300)
+        const timer2 = setTimeout(scrollToTarget, 550)
+        return () => {
+          clearTimeout(timer1)
+          clearTimeout(timer2)
+        }
+      }
+      return
+    }
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true })
     }

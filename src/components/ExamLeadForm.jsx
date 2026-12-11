@@ -124,7 +124,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
   }
 
   return (
-    <div className="rounded-3xl bg-white p-6 shadow-soft sm:p-8 border border-vic-purple/10">
+    <div className="rect-card border-t-2 border-t-[#C82828] p-6 shadow-soft sm:p-8">
       {sent ? (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -173,7 +173,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
             <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+              className="rounded-none border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
             >
               {error}
             </motion.div>
@@ -190,7 +190,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
               placeholder="e.g. Rahul Sharma"
               value={form.name}
               onChange={update}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+              className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
             />
           </div>
 
@@ -206,7 +206,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
                 placeholder="10-digit number"
                 value={form.phone}
                 onChange={update}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
               />
             </div>
             <div>
@@ -220,7 +220,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
                 placeholder="you@example.com"
                 value={form.email}
                 onChange={update}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
               />
             </div>
           </div>
@@ -234,7 +234,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
                 name="exam"
                 value={form.exam}
                 onChange={update}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
               >
                 {examOptions.map((opt) => (
                   <option key={opt.id} value={opt.id}>
@@ -251,7 +251,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
                 name="mode"
                 value={form.mode}
                 onChange={update}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
               >
                 {coachingModes.map((m) => (
                   <option key={m} value={m}>
@@ -273,7 +273,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
                 placeholder="e.g. Band 7.5+ or 320+"
                 value={form.targetScore}
                 onChange={update}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
               />
             </div>
             <div>
@@ -286,7 +286,7 @@ export default function ExamLeadForm({ selectedExam = 'IELTS', onExamChange }) {
                 placeholder="e.g. Beginner or Band 6.0"
                 value={form.currentLevel}
                 onChange={update}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:border-vic-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-vic-purple/20 transition"
+                className="w-full rounded-none border border-[#CBD7EC] bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D3A8A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B91C1C]/20 transition"
               />
             </div>
           </div>
